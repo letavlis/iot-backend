@@ -2,14 +2,11 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DeviceLog } from './devices/device-log.entity';
-import { DevicesService } from './devices/devices.service';
+import { DevicesModule } from './devices/devices.module'; // 1. Importamos o seu novo módulo!
 
 @Module({
   imports: [
-    // 1. Carrega o ficheiro .env automaticamente
     ConfigModule.forRoot({ isGlobal: true }),
-    
-    // 2. Usa o ConfigService para injetar as variáveis
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -24,7 +21,13 @@ import { DevicesService } from './devices/devices.service';
         synchronize: true,
       }),
     }),
+    
+    // 2. Avisamos ao aplicativo principal que o módulo de dispositivos existe
+    DevicesModule, 
   ],
-  providers: [DevicesService],
+  // 3. Deixamos as listas abaixo vazias (ou apenas com AppController se preferir)
+  // O erro aconteceu porque o terminal colocou o DevicesService aqui dentro sem querer.
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
