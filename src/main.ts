@@ -3,6 +3,9 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
+  
+  // O segredo está aqui: o '0.0.0.0' avisa o NestJS para aceitar 
+  // conexões de fora (do ESP32 que está vindo através do Windows)
+  await app.listen(3000, '0.0.0.0');
 }
 bootstrap();
