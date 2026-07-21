@@ -1,13 +1,19 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Test, TestingModule } from '@nestjs/testing';
+import { DevicesController } from './devices.controller';
+import { describe, it, expect, beforeEach } from '@jest/globals';
 
-@Controller('devices')
-export class DevicesController {
-  
-  @Post('log')
-  async receiveLog(@Body() body: { deviceId: string, status: string }) {
-    console.log('Dados recebidos do ESP32:', body);
-    
-    // Aqui, em breve, vamos salvar no banco de dados com o seu DeviceLog entity!
-    return { message: 'Dados recebidos com sucesso!' };
-  }
-}
+describe('DevicesController', () => {
+  let controller: DevicesController;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [DevicesController],
+    }).compile();
+
+    controller = module.get<DevicesController>(DevicesController);
+  });
+
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+});
